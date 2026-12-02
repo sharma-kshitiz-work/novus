@@ -110,9 +110,3 @@ export function CoursesPage() {
     </div>}
   </div>
 }
-
-export function CoursePlaceholder({ title, department, step }: { title: string; department: string; step?: string }) {
-  const isAssessment = step === 'assessment'
-  const isReview = step === 'review'
-  return <div className="course-placeholder"><Link href="/courses" className="course-back">←&nbsp; My courses</Link><span className="eyebrow">{department}</span><h1>{title}</h1><p>{isAssessment ? 'Your course videos are complete. This is where your assessment will begin.' : isReview ? 'Review the course material and your completed learning.' : 'Your next course video will appear here.'}</p><section className="placeholder-lesson"><div className="placeholder-play"><BookOpen size={24} /></div><div><strong>{isAssessment ? 'Assessment ready' : isReview ? 'Course review' : 'Next lesson'}</strong><span>{isAssessment ? 'Assessment · 12 min' : isReview ? 'Completed course material' : 'Video lesson · Continue where you left off'}</span></div><button type="button">{isAssessment ? 'Begin assessment' : isReview ? 'Review course' : 'Play video'}<ArrowRight size={16} /></button></section></div>
-}

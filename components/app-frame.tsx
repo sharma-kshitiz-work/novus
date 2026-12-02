@@ -5,6 +5,7 @@ import { AppShell, PageFooter } from '@/components/empower-dashboard'
 
 export function AppFrame({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
+  if (/^\/courses\/[^/]+\/assessment\/?$/.test(pathname)) return <>{children}</>
   const isProgressPage = pathname === '/progress'
   const isCoursesPage = pathname === '/courses' || pathname.startsWith('/courses/')
   const currentPage = isProgressPage ? 'progress' : isCoursesPage ? 'courses' : 'home'
