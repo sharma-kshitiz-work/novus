@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { courseData, type Course } from '@/lib/courses'
 import { ProgressOverview } from '@/components/progress-overview'
 import {
@@ -27,6 +28,9 @@ const sessions = [
 export function AppShell({ children, currentPage }: { children: React.ReactNode; currentPage: 'home' | 'courses' | 'progress' }) {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
+  const pathname = usePathname()
+  const courseSlug = pathname.match(/^\/courses\/([^/]+)\/?$/)?.[1]
+  const courseTitle = courseSlug ? courseData.find(course => course.title.toLowerCase().replace(/[^a-z0-9]+/g, '-') === courseSlug)?.title : undefined
   const nav = [
     { label: 'Home', icon: Home, href: '/' },
     { label: 'My courses', icon: BookOpen, href: '/courses' },
@@ -47,7 +51,7 @@ export function AppShell({ children, currentPage }: { children: React.ReactNode;
       <div className="sidebar-lower"><button className="nav-link"><HelpCircle size={19} strokeWidth={1.8} /><span>Help &amp; support</span></button><div className="profile-row"><div className="avatar">RS</div><div className="profile-copy"><strong>Riya Sharma</strong><span>Shift supervisor</span></div><MoreHorizontal size={18} className="profile-more" /></div></div>
     </aside>
     <main className="main-area">
-      <header className="topbar"><div className="topbar-left"><button className="mobile-menu icon-button" onClick={() => setMobileOpen(true)} aria-label="Open navigation"><Menu size={21} /></button><span className="breadcrumb">Learning space</span><ChevronRight size={14} className="breadcrumb-chevron" /><span className="breadcrumb-current">{currentPage === 'home' ? 'Home' : currentPage === 'courses' ? 'My courses' : 'Progress'}</span></div><div className="topbar-actions"><button className="icon-button search-button" aria-label="Search courses" onClick={() => setSearchOpen(!searchOpen)}><Search size={19} /></button><button className="icon-button notification-button" aria-label="Notifications"><Bell size={19} /><i /></button></div></header>
+      <header className="topbar"><div className="topbar-left"><button className="mobile-menu icon-button" onClick={() => setMobileOpen(true)} aria-label="Open navigation"><Menu size={21} /></button><span className="breadcrumb">Learning space</span><ChevronRight size={14} className="breadcrumb-chevron" /><span className={courseTitle ? 'breadcrumb' : 'breadcrumb-current'}>{currentPage === 'home' ? 'Home' : currentPage === 'courses' ? 'My courses' : 'Progress'}</span>{courseTitle && <><ChevronRight size={14} className="breadcrumb-chevron" /><span className="breadcrumb-current course-breadcrumb-title">{courseTitle}</span></>}</div><div className="topbar-actions"><button className="icon-button search-button" aria-label="Search courses" onClick={() => setSearchOpen(!searchOpen)}><Search size={19} /></button><button className="icon-button notification-button" aria-label="Notifications"><Bell size={19} /><i /></button></div></header>
       {searchOpen && <div className="search-strip"><Search size={17} /><input autoFocus placeholder="Search courses and videos" aria-label="Search courses and videos" /><button onClick={() => setSearchOpen(false)} aria-label="Close search"><X size={17} /></button></div>}
       {children}
     </main>

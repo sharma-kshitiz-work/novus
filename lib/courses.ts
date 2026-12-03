@@ -1,9 +1,9 @@
-export type AssessmentQuestion = { question: string; options: string[]; answer: number }
+export type AssessmentQuestion = { question: string; scenario?: string; options: string[]; answer: number }
 
 export const sampleAssessments: Record<string, AssessmentQuestion[]> = {
   'Reading SPC Charts': [
     { question: 'What does an SPC chart help you see?', options: ['Changes in a process over time', 'The shift rota for the week', 'The location of each machine'], answer: 0 },
-    { question: 'What should you check when a point falls outside a control limit?', options: ['Ignore the point', 'Investigate the change using your site procedure', 'Change the limits to include it'], answer: 1 },
+    { question: 'What should you check when a point falls outside a control limit?', scenario: 'Your line runs a filling machine. For the last hour, every reading has been inside the control limits. At 10:40, one reading falls above the upper control limit. Nothing else on the line has changed, and the operator says the machine sounds normal.', options: ['Ignore the point', 'Investigate the change using your site procedure', 'Change the limits to include it'], answer: 1 },
     { question: 'What do the points on a control chart represent?', options: ['Measurements taken over time', 'Names of team members', 'Machine maintenance dates only'], answer: 0 },
     { question: 'Why is it useful to collect data in order?', options: ['It helps you spot patterns over time', 'It removes all process variation', 'It makes control limits unnecessary'], answer: 0 },
     { question: 'What should you do if you are unsure about an unusual pattern?', options: ['Ask your supervisor or quality team', 'Delete the data point', 'Assume the process is fine'], answer: 0 },
@@ -25,7 +25,7 @@ export const sampleAssessments: Record<string, AssessmentQuestion[]> = {
 }
 
 export type CourseVideo = { title: string; durationMinutes: number }
-export type Course = { title: string; department: string; status: 'In progress' | 'Not started' | 'Completed' | 'Assessment ready' | 'Retake needed'; progress?: number; detail: string; due?: string; dueDate?: string; minutesLeft?: number; durationMinutes: number; lastWatched?: string; nextVideo?: string; color: string; icon: string; videos: CourseVideo[]; latestAssessment?: { score: number; date: string } }
+export type Course = { title: string; description: string; department: string; status: 'In progress' | 'Not started' | 'Completed' | 'Assessment ready' | 'Retake needed'; progress?: number; detail: string; due?: string; dueDate?: string; minutesLeft?: number; durationMinutes: number; lastWatched?: string; nextVideo?: string; color: string; icon: string; videos: CourseVideo[]; latestAssessment?: { score: number; date: string } }
 
 const videoLists: Record<string, CourseVideo[]> = {
   'Lockout/Tagout Essentials': [
@@ -66,6 +66,21 @@ const videoLists: Record<string, CourseVideo[]> = {
   ],
 }
 
+const descriptions: Record<string, string> = {
+  'Lockout/Tagout Essentials': "Learn how to make a machine safe before you work on it. You'll see how to find every energy source, apply your lock and tag, and prove there is zero energy before you start.",
+  'Machine Guarding Basics': "Learn what machine guards protect you from, and where you can safely stand and reach while a machine runs. You'll also learn how to check a guard and what to do if one is missing or damaged.",
+  'Leading a Shift Handover': "Learn how to hand over a shift so nothing gets lost. You'll practise sharing safety updates, talking through work in progress and checking that the next shift has understood.",
+  'Reading SPC Charts': "Learn to read the SPC charts at your line: what the centre line and control limits mean, how to spot an unusual pattern, and when to call your quality team. By the end, you'll know when a process needs attention and when to leave it alone.",
+  'Fire Safety and Evacuation': 'Learn what to do in the first minutes of a fire at work: how to raise the alarm, leave safely by the right route, and what happens at the assembly point.',
+  '5S on the Shop Floor': 'Learn the five steps of 5S and how to use them at your own workstation, so your area stays safe, tidy and easy to work in, shift after shift.',
+  'Root Cause Analysis with 5 Whys': 'Learn how to ask why a problem happened and find its root cause. Use evidence to choose an action and check the result.',
+  'Electrical Safety for Operators': 'Learn to spot electrical hazards, check equipment before use and work at a safe distance. Find out how to report faults and respond to an emergency.',
+  'Quality Checks at the Line': 'Learn how to check products against the agreed standard. You will see how to spot and report a quality problem.',
+  'Coaching for Better Shifts': 'Learn how to support your team with clear goals, good questions and useful feedback. Practise agreeing on actions and following up.',
+  'Standard Work: The Basics': 'Learn why standard work matters and how to follow work instructions. Find out how to spot problems and suggest improvements.',
+  'Understanding the Production Flow': 'Learn how work moves from an order to a finished product. See how materials, quality checks and each station keep production moving.',
+}
+
 export const courseData: Course[] = ([
   { title: 'Lockout/Tagout Essentials', department: 'Safety', status: 'In progress', progress: 62, detail: 'Video 5 of 6 · Verifying zero energy', due: 'Due in 3 days · Thu 3 Dec', dueDate: '2026-12-03', minutesLeft: 7, durationMinutes: 38, lastWatched: '2026-11-30T09:20:00', nextVideo: 'Verifying zero energy', color: 'mint', icon: 'LO' },
   { title: 'Machine Guarding Basics', department: 'Safety', status: 'In progress', progress: 24, detail: 'Video 2 of 7 · Safe operating zones', due: 'Overdue · Fri 20 Nov', dueDate: '2026-11-20', minutesLeft: 28, durationMinutes: 52, lastWatched: '2026-11-28T14:10:00', nextVideo: 'Safe operating zones', color: 'orange', icon: 'MG' },
@@ -79,4 +94,4 @@ export const courseData: Course[] = ([
   { title: 'Coaching for Better Shifts', department: 'Management', status: 'Not started', detail: '7 videos · 48 min total', due: 'Due 14 Dec', dueDate: '2026-12-14', minutesLeft: 48, durationMinutes: 48, color: 'blue', icon: 'CB' },
   { title: 'Standard Work: The Basics', department: 'Best practices', status: 'Not started', detail: '5 videos · 31 min total', due: 'Due 21 Dec', dueDate: '2026-12-21', minutesLeft: 31, durationMinutes: 31, color: 'sage', icon: 'SW' },
   { title: 'Understanding the Production Flow', department: 'Manufacturing', status: 'In progress', progress: 18, detail: 'Video 2 of 9 · From order to output', due: 'Due 15 Dec', dueDate: '2026-12-15', minutesLeft: 54, durationMinutes: 63, lastWatched: '2026-11-22T08:40:00', nextVideo: 'From order to output', color: 'mint', icon: 'PF' },
-] satisfies Omit<Course, 'videos'>[]).map(course => ({ ...course, videos: videoLists[course.title] }))
+] satisfies Omit<Course, 'videos' | 'description'>[]).map(course => ({ ...course, description: descriptions[course.title], videos: videoLists[course.title] }))
