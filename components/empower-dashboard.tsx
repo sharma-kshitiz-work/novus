@@ -3,13 +3,14 @@
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import { courseData, type Course } from '@/lib/courses'
+import { ProgressOverview } from '@/components/progress-overview'
 import {
-  ArrowLeft, ArrowRight, Bell, BookOpen, Check, ChevronRight, Clock3,
+  ArrowRight, Bell, BookOpen, Check, ChevronRight, Clock3,
   Compass, HelpCircle, Home, Layers3, ListFilter, Menu, MoreHorizontal,
   Play, PlayCircle, Search, ShieldAlert, Target, TrendingUp, X,
 } from 'lucide-react'
 
-export type PreviewState = 'usual' | 'goal-met' | 'assessment' | 'retake' | 'new'
+export type PreviewState = 'usual' | 'goal-met' | 'assessment' | 'retake' | 'new' | 'further-along'
 
 const weekly = [
   { date: '14 Sep', minutes: 50 }, { date: '21 Sep', minutes: 45 }, { date: '28 Sep', minutes: 30 }, { date: '5 Oct', minutes: 55 },
@@ -135,5 +136,5 @@ export function HomePage({ state }: { state: PreviewState }) {
   return <><div className="welcome-row"><div><span className="eyebrow">MONDAY, 30 NOVEMBER 2026</span><h1>{isNew ? 'Welcome, Riya.' : 'Good morning, Riya.'}</h1><p>{isNew ? 'Your first course is ready when you are.' : state === 'goal-met' ? "You reached this week's goal. Well done." : 'A few minutes of learning today keeps you on track.'}</p></div></div><div className="primary-grid"><ContinueCard state={state} /><WeeklyCheckin state={state} /></div><div className="secondary-grid"><DeadlinesPanel /><LiveSessions newLearner={isNew} /></div><LearningProgress state={state} /><CoursesSection /></>
 }
 export function ProgressPage({ state }: { state: PreviewState }) {
-  return <><div className="progress-breadcrumb">Learning space <ChevronRight size={14} /> Progress</div><h1>Your progress</h1><p className="progress-intro">Your full learning history, weekly goal settings and past weeks will live here.</p><LearningProgress state={state} /><Link className="back-home" href="/"><ArrowLeft size={15} />Back to Home</Link></>
+  return <><div className="progress-breadcrumb">Learning space <ChevronRight size={14} /> Progress</div><h1>Your progress</h1><p className="progress-intro">See how your learning is going over time.</p><ProgressOverview state={state} weekly={weekly} /></>
 }
