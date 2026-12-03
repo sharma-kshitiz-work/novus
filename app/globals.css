@@ -853,12 +853,12 @@ h1,h2,h3,p { margin:0; }
 .lesson-sidebar { grid-area:sidebar; }
 .lesson-main { grid-area:main; }
 .course-overview { grid-area:overview; padding:22px; border:1px solid var(--line); border-radius:7px; background:var(--surface); }
-.course-overview h2 { color:var(--brand); font-size:17px; line-height:24px; }
+.course-overview h2 { color:var(--brand); font-size:18px; line-height:24px; font-weight:600; }
 .course-overview p { margin-top:9px; color:var(--secondary-ink); font-size:14px; line-height:24px; }
 .lesson-player,.lesson-content-card { border-radius:7px; }
-.lesson-due { border-radius:5px; }
+.lesson-due { border-radius:5px; background:var(--line); color:var(--secondary-ink); }
 .lesson-progress { padding:18px; }
-.lesson-progress-heading h2 { font-size:17px; line-height:24px; }
+.lesson-progress-heading h2 { font-size:18px; line-height:24px; }
 .lesson-progress-label { display:block; margin:4px 0 10px; color:var(--muted); font-size:12px; line-height:18px; }
 .lesson-progress .course-progress-track>span { background:var(--green); }
 .lesson-list { padding:0; }
@@ -872,7 +872,7 @@ h1,h2,h3,p { margin:0; }
 .lesson-row-duration { flex:none; color:var(--muted); font-size:12px; }
 .lesson-assessment { display:flex; align-items:center; gap:12px; width:100%; min-height:66px; margin:0; padding:12px 18px; border:0; border-top:1px solid var(--line); border-radius:0; background:var(--surface); text-align:left; cursor:pointer; }
 .lesson-assessment:hover:not(:disabled) { background:var(--wash); }
-.lesson-assessment:disabled { background:var(--page); cursor:not-allowed; }
+.lesson-assessment:disabled { background:var(--wash); color:var(--secondary-ink); cursor:not-allowed; }
 .lesson-assessment.is-highlighted { box-shadow:inset 3px 0 var(--blue); background:var(--wash); }
 .lesson-assessment-icon { width:34px; height:34px; border-radius:7px; background:var(--amber-pale); color:var(--amber); }
 .lesson-assessment-icon.is-locked { background:var(--wash); color:var(--muted); }
@@ -884,9 +884,10 @@ h1,h2,h3,p { margin:0; }
 .lesson-assessment-copy>span.is-retake { color:var(--red); }
 .lesson-assessment-copy>span.is-passed { color:var(--green); }
 .lesson-assessment-open { padding:3px 8px; border-radius:5px; background:var(--wash); color:var(--blue); font-size:12px; font-weight:700; }
-.assessment-panel { display:flex; flex-direction:column; height:600px; overflow:hidden; border:1px solid var(--line); border-radius:7px; background:var(--page); }
+.assessment-panel { display:flex; flex-direction:column; height:600px; overflow:hidden; border:1px solid var(--line); border-radius:7px; background:var(--surface); color:var(--ink); }
 .assessment-panel-body { flex:1; min-height:0; overflow:auto; padding:34px 36px; }
 .assessment-panel h2 { color:var(--brand); font-size:22px; line-height:30px; }
+.assessment-instructions h2 { font-weight:500; }
 .assessment-panel-body>p,.assessment-result p { margin-top:6px; color:var(--muted); font-size:14px; line-height:23px; }
 .assessment-instructions .assessment-previous { margin-top:16px; color:var(--amber); font-weight:600; }
 .assessment-instructions .assessment-previous.is-passed { color:var(--green); }
