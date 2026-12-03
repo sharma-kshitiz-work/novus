@@ -1,3 +1,29 @@
+export type AssessmentQuestion = { question: string; options: string[]; answer: number }
+
+export const sampleAssessments: Record<string, AssessmentQuestion[]> = {
+  'Reading SPC Charts': [
+    { question: 'What does an SPC chart help you see?', options: ['Changes in a process over time', 'The shift rota for the week', 'The location of each machine'], answer: 0 },
+    { question: 'What should you check when a point falls outside a control limit?', options: ['Ignore the point', 'Investigate the change using your site procedure', 'Change the limits to include it'], answer: 1 },
+    { question: 'What do the points on a control chart represent?', options: ['Measurements taken over time', 'Names of team members', 'Machine maintenance dates only'], answer: 0 },
+    { question: 'Why is it useful to collect data in order?', options: ['It helps you spot patterns over time', 'It removes all process variation', 'It makes control limits unnecessary'], answer: 0 },
+    { question: 'What should you do if you are unsure about an unusual pattern?', options: ['Ask your supervisor or quality team', 'Delete the data point', 'Assume the process is fine'], answer: 0 },
+  ],
+  'Fire Safety and Evacuation': [
+    { question: 'What should you do if you discover a fire?', options: ['Raise the alarm using your site procedure', 'Finish your task first', 'Wait for someone else to report it'], answer: 0 },
+    { question: 'Which route should you use when leaving during an evacuation?', options: ['A designated safe escape route', 'Any lift that is nearby', 'A route blocked by smoke'], answer: 0 },
+    { question: 'Where should you go after leaving the building?', options: ['Your designated assembly point', 'Back to your workstation', 'Home without telling anyone'], answer: 0 },
+    { question: 'When can you return to the building?', options: ['When authorised by the responsible person', 'As soon as you cannot see smoke', 'Whenever you remember something inside'], answer: 0 },
+    { question: 'What should you do if an escape route is blocked?', options: ['Follow your site procedure and use a safe alternative', 'Push through the hazard', 'Hide the blockage from others'], answer: 0 },
+  ],
+  '5S on the Shop Floor': [
+    { question: 'What is the purpose of Sort?', options: ['Remove items that are not needed', 'Leave every item where it is', 'Add more items to the work area'], answer: 0 },
+    { question: 'What does Set in order mean?', options: ['Give needed items a clear place', 'Store every item out of sight', 'Move items to a different place each day'], answer: 0 },
+    { question: 'What does Shine include?', options: ['Cleaning and checking the work area', 'Ignoring a spill until the next shift', 'Hiding damaged equipment'], answer: 0 },
+    { question: 'Why do teams standardise their work area?', options: ['So everyone can follow the same agreed approach', 'So only one person knows where things belong', 'So checks are no longer needed'], answer: 0 },
+    { question: 'What helps a team sustain 5S?', options: ['Regular checks and shared habits', 'A one-time clean-up only', 'Changing the layout without telling anyone'], answer: 0 },
+  ],
+}
+
 export type CourseVideo = { title: string; durationMinutes: number }
 export type Course = { title: string; department: string; status: 'In progress' | 'Not started' | 'Completed' | 'Assessment ready' | 'Retake needed'; progress?: number; detail: string; due?: string; dueDate?: string; minutesLeft?: number; durationMinutes: number; lastWatched?: string; nextVideo?: string; color: string; icon: string; videos: CourseVideo[]; latestAssessment?: { score: number; date: string } }
 
