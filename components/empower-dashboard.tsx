@@ -8,7 +8,7 @@ import { ProgressOverview } from '@/components/progress-overview'
 import {
   ArrowRight, Bell01 as Bell, BookOpen01 as BookOpen, Check, ChevronRight, Clock as Clock3,
   Compass, HelpCircle, HomeLine as Home, LayersThree01 as Layers3, FilterLines as ListFilter, Menu01 as Menu, DotsHorizontal as MoreHorizontal,
-  Play, PlayCircle, SearchMd as Search, AlertTriangle as ShieldAlert, Target01 as Target, TrendUp01 as TrendingUp, XClose as X,
+  Play, PlayCircle, SearchMd as Search, AlertTriangle as ShieldAlert, Target04 as Target, TrendUp01 as TrendingUp, XClose as X,
 } from '@untitledui/icons'
 
 export type PreviewState = 'usual' | 'goal-met' | 'assessment' | 'retake' | 'new' | 'further-along'

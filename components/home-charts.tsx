@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import { Check, TrendUp01 } from '@untitledui/icons'
-import { Line, LineChart, PolarAngleAxis, RadialBar, RadialBarChart, XAxis, YAxis } from 'recharts'
+import { Area, CartesianGrid, ComposedChart, Dot, Line, PolarAngleAxis, RadialBar, RadialBarChart, XAxis, YAxis } from 'recharts'
 import { ChartContainer, ChartTooltip, type ChartConfig } from '@/components/ui/chart'
 import type { PreviewState } from '@/components/empower-dashboard'
 
@@ -20,8 +20,8 @@ const weeks = [
 
 export function GoalRing({ minutes, met }: { minutes: number; met: boolean }) {
   return <div className="home-goal-ring" role="img" aria-label={`${minutes} minutes of 45 this week`}>
-    <ChartContainer config={chartConfig} className="home-ring-chart" initialDimension={{ width: 88, height: 88 }}>
-      <RadialBarChart data={[{ progress: Math.min(100, minutes / 45 * 100), fill: met ? 'var(--color-completed)' : 'var(--color-progress)' }]} innerRadius={37} outerRadius={44} startAngle={90} endAngle={-270}>
+    <ChartContainer config={chartConfig} className="home-ring-chart" initialDimension={{ width: 104, height: 104 }}>
+      <RadialBarChart data={[{ progress: Math.min(100, minutes / 45 * 100), fill: met ? 'var(--color-completed)' : 'var(--color-progress)' }]} innerRadius={44} outerRadius={52} startAngle={90} endAngle={-270}>
         <PolarAngleAxis type="number" domain={[0, 100]} tick={false} />
         <RadialBar dataKey="progress" background={{ fill: 'var(--wash)' }} barSize={7} cornerRadius={7} isAnimationActive={false} />
       </RadialBarChart>
@@ -55,6 +55,6 @@ export function HomeLearningProgress({ state }: { state: PreviewState }) {
   const total = isNew ? 0 : values[values.length - 1].total
   return <section className="panel learning-progress"><div className="progress-card-header"><div><h2>Learning progress</h2><p>Your total learning time</p></div><label className="sr-only" htmlFor="home-progress-window">Choose learning progress time range</label><select id="home-progress-window" className="progress-range" value={windowSize} onChange={event => setWindowSize(Number(event.target.value) as 4 | 12)}><option value={12}>Last 12 weeks</option><option value={4}>Last 4 weeks</option></select></div>
     <div className="progress-total-row"><strong className="progress-total">{formatTotal(total)}</strong>{!isNew && <span className="progress-week-pill"><TrendUp01 size={15} aria-hidden="true" />+{isMet ? 52 : 32} min this week</span>}</div>
-    {isNew ? <p className="home-progress-empty">Your learning time will show here after your first week. Your goal is 45 min a week.</p> : <figure className="progress-figure"><figcaption className="sr-only">You have learned {formatTotal(total)} in the last {windowSize} weeks.</figcaption><ChartContainer config={chartConfig} className="home-line-chart"><LineChart accessibilityLayer data={values} margin={{ top: 25, right: 20, left: 0, bottom: 5 }}><XAxis dataKey="date" tickLine={false} axisLine={false} tickMargin={10} minTickGap={25} /><YAxis tickLine={false} axisLine={false} width={42} domain={[0, windowSize === 4 ? 210 : 600]} ticks={windowSize === 4 ? [0, 60, 120, 180] : [0, 180, 360, 540]} tickFormatter={value => value === 0 ? '0' : `${value / 60} h`} /><ChartTooltip cursor={false} defaultIndex={values.length - 1} content={<ProgressTooltip />} /><Line type="linear" dataKey="solid" stroke="var(--color-total)" strokeWidth={2} dot={{ r: 3, fill: 'var(--color-total)', stroke: 'var(--color-total)' }} activeDot={{ r: 6 }} isAnimationActive={false} /><Line type="linear" dataKey="dashed" stroke="var(--color-total)" strokeWidth={2} strokeDasharray="5 5" dot={{ r: 3, fill: 'var(--color-total)', stroke: 'var(--color-total)' }} activeDot={{ r: 6 }} isAnimationActive={false} /></LineChart></ChartContainer></figure>}
+    {isNew ? <p className="home-progress-empty">Your learning time will show here after your first week.</p> : <figure className="progress-figure"><figcaption className="sr-only">You have learned {formatTotal(total)} in the last {windowSize} weeks.</figcaption><ChartContainer config={chartConfig} className="home-line-chart"><ComposedChart accessibilityLayer data={values} margin={{ top: 25, right: 20, left: 0, bottom: 5 }}><CartesianGrid vertical={false} stroke="var(--line)" /><XAxis dataKey="date" tickLine={false} axisLine={false} tickMargin={10} minTickGap={25} /><YAxis tickLine={false} axisLine={false} width={42} domain={[0, windowSize === 4 ? 210 : 600]} ticks={windowSize === 4 ? [0, 60, 120, 180] : [0, 180, 360, 540]} tickFormatter={value => value === 0 ? '0' : `${value / 60} h`} /><ChartTooltip cursor={false} defaultIndex={values.length - 1} content={<ProgressTooltip />} /><Area type="linear" dataKey="total" stroke="none" fill="var(--color-total)" fillOpacity={0.08} isAnimationActive={false} /><Line type="linear" dataKey="solid" stroke="var(--color-total)" strokeWidth={2} dot={{ r: 3, fill: 'var(--color-total)', stroke: 'var(--color-total)' }} activeDot={{ r: 6 }} isAnimationActive={false} /><Line type="linear" dataKey="dashed" stroke="var(--color-total)" strokeWidth={2} strokeDasharray="5 5" dot={props => <Dot key={props.index} cx={props.cx} cy={props.cy} r={props.index === values.length - 1 ? 6 : 3} fill={props.index === values.length - 1 ? 'var(--surface)' : 'var(--color-total)'} stroke="var(--color-total)" strokeWidth={2} />} activeDot={{ r: 6, fill: 'var(--surface)', stroke: 'var(--color-total)', strokeWidth: 2 }} isAnimationActive={false} /></ComposedChart></ChartContainer></figure>}
   </section>
 }

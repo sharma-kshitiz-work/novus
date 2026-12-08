@@ -940,42 +940,51 @@ h1,h2,h3,p { margin:0; }
 }
 
 .home-dashboard .continue-card,.home-dashboard .panel,.home-dashboard .sessions-panel { border:0; border-radius:var(--card-radius); box-shadow:var(--card-shadow); }
-.home-dashboard .home-continue { min-height:0; display:grid; grid-template-columns:minmax(0,1fr) clamp(220px,38%,310px); align-items:center; gap:20px; padding:20px; color:var(--ink); text-decoration:none; }
+.home-dashboard .home-continue { min-height:0; display:grid; grid-template-columns:minmax(0,1fr) clamp(220px,38%,310px); align-items:center; gap:20px; padding:20px; color:var(--ink); text-decoration:none; transition:box-shadow .15s ease; }
+.home-dashboard .home-continue:hover { box-shadow:0 0 0 1px var(--blue),var(--card-shadow); }
+.home-dashboard .home-continue:hover .primary-action { background:var(--mid-blue); }
 .home-dashboard .continue-main { min-width:0; min-height:0; padding:0; }
 .home-dashboard .continue-copy { margin:0; }
 .home-dashboard .continue-dept { color:var(--blue); font-size:13px; line-height:18px; letter-spacing:0; font-weight:600; }
 .home-dashboard .continue-copy h2 { font-weight:400; }
-.home-dashboard .continue-bottom { margin-top:16px; padding-top:0; }
+.home-dashboard .continue-bottom { margin-top:24px; padding-top:0; }
 .home-dashboard .primary-action { width:auto; min-height:44px; }
 .course-thumbnail { position:relative; width:100%; aspect-ratio:16/9; overflow:hidden; background:var(--wash); border-radius:6px; }
 .course-thumbnail img { display:block; width:100%; height:100%; object-fit:contain; }
 .media-tag { position:absolute; right:8px; bottom:8px; padding:3px 6px; border-radius:4px; background:var(--media-tag); color:var(--surface); font-size:12px; line-height:16px; font-weight:600; }
-.home-dashboard .weekly-panel { min-height:0; padding:20px; }
-.home-dashboard .goal-main { min-height:104px; gap:16px; }
-.home-dashboard .goal-copy>span { font-size:13px; line-height:19px; }
-.home-goal-ring { position:relative; flex:none; width:88px; height:88px; }
-.home-ring-chart { width:88px; height:88px; aspect-ratio:auto; }
+.home-dashboard .weekly-panel { min-height:264px; padding:20px; }
+.home-dashboard .goal-main { min-height:124px; gap:16px; }
+.home-dashboard .goal-copy>strong { font-size:18px; line-height:25px; }
+.home-dashboard .goal-copy>span { font-size:12px; line-height:18px; }
+.home-goal-ring { position:relative; flex:none; width:104px; height:104px; }
+.home-ring-chart { width:104px; height:104px; aspect-ratio:auto; }
 .home-ring-center { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; pointer-events:none; }
 .home-ring-center strong { color:var(--brand); font-size:22px; line-height:25px; }
 .home-ring-center strong small { margin-left:2px; font-size:11px; }
 .home-ring-center span { color:var(--muted); font-size:11px; }
 .goal-met-panel .home-ring-center { color:var(--chart-2); gap:2px; }
 .goal-met-panel .home-ring-center strong { color:var(--green); font-size:12px; line-height:16px; }
-.home-dashboard .goal-footer { min-height:30px; padding-top:8px; }
-.home-dashboard .goal-achievement svg { color:var(--green); }
+.home-dashboard .goal-footer { min-height:43px; padding-top:12px; font-size:12px; }
+.home-dashboard .achievement-check { width:28px; height:28px; border-color:var(--green-pale); color:var(--green); }
+.home-dashboard .achievement-play { width:28px; height:28px; background:var(--wash); color:var(--blue); }
 .home-dashboard .deadline-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; }
-.home-dashboard .deadline-item { color:inherit; text-decoration:none; }
+.home-dashboard .deadline-item { padding:8px 10px; border-radius:8px; color:inherit; text-decoration:none; transition:background-color .15s ease; }
+.home-dashboard .deadline-item:hover { background:var(--wash); }
+.home-dashboard .deadline-item.is-overdue { background:var(--red-pale); }
+.home-dashboard .deadline-item.is-overdue:hover { background:var(--red-pale); }
 .home-dashboard .deadline-info strong { overflow:visible; text-overflow:clip; white-space:normal; }
+.home-dashboard .deadline-info .overdue-copy { color:var(--red); }
 .home-dashboard .deadline-item:hover .deadline-info strong { color:var(--blue); text-decoration:underline; }
 .home-dashboard .sessions-panel { padding:0; background:var(--brand); color:var(--surface); }
 .home-dashboard .sessions-panel::after { content:none; }
 .home-session-button { width:100%; height:100%; min-height:263px; display:flex; flex-direction:column; padding:17px 20px; border:0; background:transparent; color:inherit; text-align:left; cursor:pointer; }
 .home-dashboard .sessions-topline { width:100%; font-size:13px; letter-spacing:0; font-weight:600; }
 .home-dashboard .session-feature { display:block; width:100%; }
-.home-session-title { display:block; max-width:370px; color:var(--surface); font-size:20px; line-height:26px; font-weight:700; }
+.home-session-title { display:block; max-width:370px; color:var(--surface); font-size:18px; line-height:26px; font-weight:700; }
 .home-expert-copy { display:flex; flex-direction:column; gap:2px; }
 .home-dashboard .session-bottom { width:100%; }
-.home-session-action { display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:600; }
+.home-dashboard .session-bottom .home-session-action { min-height:40px; display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:0 12px; border:1px solid var(--line); border-radius:8px; background:transparent; color:var(--surface); font-size:12px; font-weight:600; }
+.home-session-button:hover .home-session-action { background:var(--surface); color:var(--brand); }
 .home-session-unavailable { padding:8px 0 0; color:var(--surface); font-size:12px; }
 .home-dashboard .text-link:hover { color:var(--mid-blue); text-decoration:underline; }
 .home-dashboard .text-link svg { transition:transform .15s ease; }
