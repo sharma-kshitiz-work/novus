@@ -20,10 +20,10 @@ const weeks = [
 
 export function GoalRing({ minutes, met }: { minutes: number; met: boolean }) {
   return <div className="home-goal-ring" role="img" aria-label={`${minutes} minutes of 45 this week`}>
-    <ChartContainer config={chartConfig} className="home-ring-chart" initialDimension={{ width: 90, height: 90 }}>
-      <RadialBarChart data={[{ progress: Math.min(100, minutes / 45 * 100), fill: met ? 'var(--color-completed)' : 'var(--color-progress)' }]} innerRadius={38} outerRadius={45} startAngle={90} endAngle={-270}>
+    <ChartContainer config={chartConfig} className="home-ring-chart" initialDimension={{ width: 112, height: 112 }}>
+      <RadialBarChart data={[{ progress: Math.min(100, minutes / 45 * 100), fill: met ? 'var(--color-completed)' : 'var(--color-progress)' }]} innerRadius={48} outerRadius={56} startAngle={90} endAngle={-270}>
         <PolarAngleAxis type="number" domain={[0, 100]} tick={false} />
-        <RadialBar dataKey="progress" background={{ fill: 'var(--wash)' }} barSize={7} cornerRadius={7} isAnimationActive={false} />
+        <RadialBar dataKey="progress" background={{ fill: 'var(--wash)' }} barSize={8} cornerRadius={8} isAnimationActive={false} />
       </RadialBarChart>
     </ChartContainer>
     <div className="home-ring-center">{met ? <><Check size={20} aria-hidden="true" /><strong>52 min</strong></> : <><strong>{minutes}<small>min</small></strong><span>of 45 min</span></>}</div>
