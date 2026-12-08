@@ -940,7 +940,7 @@ h1,h2,h3,p { margin:0; }
 }
 
 .home-dashboard .continue-card,.home-dashboard .panel,.home-dashboard .sessions-panel { border:0; border-radius:var(--card-radius); box-shadow:var(--card-shadow); }
-.home-dashboard .home-continue { min-height:0; display:grid; grid-template-columns:minmax(0,1fr) clamp(220px,42%,350px); align-items:center; gap:20px; padding:20px; color:var(--ink); text-decoration:none; transition:box-shadow .15s ease; }
+.home-dashboard .home-continue { min-height:0; display:grid; grid-template-columns:minmax(0,1fr) clamp(220px,48%,390px); align-items:center; gap:20px; padding:20px; color:var(--ink); text-decoration:none; transition:box-shadow .15s ease; }
 .home-dashboard .home-continue:hover { box-shadow:0 0 0 1px var(--blue),var(--card-shadow); }
 .home-dashboard .home-continue:hover .primary-action { background:var(--mid-blue); }
 .home-dashboard .continue-main { min-width:0; min-height:0; padding:0; }
@@ -952,8 +952,8 @@ h1,h2,h3,p { margin:0; }
 .course-thumbnail { position:relative; width:100%; aspect-ratio:16/9; overflow:hidden; background:var(--wash); border-radius:6px; }
 .course-thumbnail img { display:block; width:100%; height:100%; object-fit:contain; }
 .media-tag { position:absolute; right:8px; bottom:8px; padding:3px 6px; border-radius:4px; background:var(--media-tag); color:var(--surface); font-size:12px; line-height:16px; font-weight:600; }
-.home-dashboard .weekly-panel { min-height:0; padding:20px; }
-.home-dashboard .goal-main { min-height:124px; gap:16px; }
+.home-dashboard .weekly-panel { min-height:0; padding:20px 20px 12px; }
+.home-dashboard .goal-main { flex:0 0 auto; min-height:108px; gap:16px; }
 .home-dashboard .goal-copy>strong { font-size:18px; line-height:25px; }
 .home-dashboard .goal-copy>span { font-size:12px; line-height:18px; }
 .home-goal-ring { position:relative; flex:none; width:90px; height:90px; }
@@ -964,7 +964,7 @@ h1,h2,h3,p { margin:0; }
 .home-ring-center span { color:var(--muted); font-size:11px; }
 .goal-met-panel .home-ring-center { color:var(--chart-2); gap:2px; }
 .goal-met-panel .home-ring-center strong { color:var(--green); font-size:12px; line-height:16px; }
-.home-dashboard .goal-footer { min-height:43px; padding-top:12px; font-size:12px; }
+.home-dashboard .goal-footer { min-height:0; margin-top:auto; padding-top:12px; font-size:12px; }
 .home-dashboard .achievement-check { width:28px; height:28px; border-color:var(--green-pale); color:var(--green); }
 .home-dashboard .achievement-play { width:28px; height:28px; background:var(--wash); color:var(--blue); }
 .home-dashboard .deadlines-panel { min-height:0; padding:18px 20px 12px; }
