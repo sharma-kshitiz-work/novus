@@ -1,4 +1,5 @@
-import { HomePage, type PreviewState } from '@/components/empower-dashboard'
+import { HomePage } from '@/components/home-dashboard'
+import type { PreviewState } from '@/components/empower-dashboard'
 
 const states: PreviewState[] = ['usual', 'goal-met', 'assessment', 'retake', 'new']
 
