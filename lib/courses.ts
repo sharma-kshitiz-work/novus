@@ -25,7 +25,7 @@ export const sampleAssessments: Record<string, AssessmentQuestion[]> = {
 }
 
 export type CourseVideo = { title: string; durationMinutes: number }
-export type Course = { title: string; description: string; department: string; status: 'In progress' | 'Not started' | 'Completed' | 'Assessment ready' | 'Retake needed'; progress?: number; detail: string; due?: string; dueDate?: string; minutesLeft?: number; durationMinutes: number; lastWatched?: string; nextVideo?: string; color: string; icon: string; videos: CourseVideo[]; latestAssessment?: { score: number; date: string } }
+export type Course = { thumbnail: string; title: string; description: string; department: string; status: 'In progress' | 'Not started' | 'Completed' | 'Assessment ready' | 'Retake needed'; progress?: number; detail: string; due?: string; dueDate?: string; minutesLeft?: number; durationMinutes: number; lastWatched?: string; nextVideo?: string; color: string; icon: string; videos: CourseVideo[]; latestAssessment?: { score: number; date: string } }
 
 const videoLists: Record<string, CourseVideo[]> = {
   'Lockout/Tagout Essentials': [
@@ -94,4 +94,4 @@ export const courseData: Course[] = ([
   { title: 'Coaching for Better Shifts', department: 'Management', status: 'Not started', detail: '7 videos · 48 min total', due: 'Due 14 Dec', dueDate: '2026-12-14', minutesLeft: 48, durationMinutes: 48, color: 'blue', icon: 'CB' },
   { title: 'Standard Work: The Basics', department: 'Best practices', status: 'Not started', detail: '5 videos · 31 min total', due: 'Due 21 Dec', dueDate: '2026-12-21', minutesLeft: 31, durationMinutes: 31, color: 'sage', icon: 'SW' },
   { title: 'Understanding the Production Flow', department: 'Manufacturing', status: 'In progress', progress: 18, detail: 'Video 2 of 9 · From order to output', due: 'Due 15 Dec', dueDate: '2026-12-15', minutesLeft: 54, durationMinutes: 63, lastWatched: '2026-11-22T08:40:00', nextVideo: 'From order to output', color: 'mint', icon: 'PF' },
-] satisfies Omit<Course, 'videos' | 'description'>[]).map(course => ({ ...course, description: descriptions[course.title], videos: videoLists[course.title] }))
+] satisfies Omit<Course, 'videos' | 'description' | 'thumbnail'>[]).map(course => ({ ...course, thumbnail: '/thumbnails/red-bin-analysis.jpg', description: descriptions[course.title], videos: videoLists[course.title] }))

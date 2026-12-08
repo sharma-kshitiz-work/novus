@@ -6,10 +6,10 @@ import { usePathname } from 'next/navigation'
 import { courseData, type Course } from '@/lib/courses'
 import { ProgressOverview } from '@/components/progress-overview'
 import {
-  ArrowRight, Bell, BookOpen, Check, ChevronRight, Clock3,
-  Compass, HelpCircle, Home, Layers3, ListFilter, Menu, MoreHorizontal,
-  Play, PlayCircle, Search, ShieldAlert, Target, TrendingUp, X,
-} from 'lucide-react'
+  ArrowRight, Bell01 as Bell, BookOpen01 as BookOpen, Check, ChevronRight, Clock as Clock3,
+  Compass, HelpCircle, HomeLine as Home, LayersThree01 as Layers3, FilterLines as ListFilter, Menu01 as Menu, DotsHorizontal as MoreHorizontal,
+  Play, PlayCircle, SearchMd as Search, AlertTriangle as ShieldAlert, Target01 as Target, TrendUp01 as TrendingUp, XClose as X,
+} from '@untitledui/icons'
 
 export type PreviewState = 'usual' | 'goal-met' | 'assessment' | 'retake' | 'new' | 'further-along'
 
